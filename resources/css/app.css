@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Layout */
+
+    --color-page: #F8F8FC;
+    --color-background: #FBFAF2;
+    --color-sidebar: #2A273F;
+    --color-card: #FFFFFF;
+
+    /* Primary */
+
+    --color-primary: #7469B6;
+    --color-primary-hover: #6558A8;
+    --color-primary-active: #584C96;
+
+    --color-primary-light: #9187D6;
+    --color-primary-light-hover: #A69DE2;
+
+    /* Success */
+
+    --color-success: #4CAF88;
+    --color-success-hover: #3D9673;
+    --color-success-light: #6FD6A8;
+
+    /* Danger */
+
+    --color-danger: #DC5A67;
+    --color-danger-hover: #C94855;
+    --color-danger-light: #F07B86;
+
+    /* Warning */
+
+    --color-warning: #F2B84B;
+    --color-warning-hover: #E3A42E;
+    --color-warning-light: #FFD06A;
+
+    /* Info */
+
+    --color-info: #4FA3D1;
+    --color-info-hover: #378AB8;
+    --color-info-light: #79C7F0;
+
+    /* Neutral */
+
+    --color-border: #E5E7EB;
+    --color-text: #374151;
+    --color-muted: #6B7280;
+}
+
+@layer components{
+    /* ---------- Card ---------- */
+
+    .card{
+        @apply border border-border rounded-lg shadow p-6;
+    }
+
+    .main-card{
+        @apply border border-border rounded-lg shadow p-6 odd:ms-6 even:me-6 mt-6;
+    }   
+
+    .card-header{
+        @apply flex items-center;
+    }
+
+    .card-icon{
+        @apply flex items-center justify-center w-10 h-10 rounded-full;
+    }
+
+    .card-title{
+        @apply text-lg font-semibold;
+    }
+
+    .card-body{
+        @apply text-text;
+    }
+
+    /* Loader */
+    .loader {
+        width: 64px;
+        height: 64px;
+        border: 6px solid transparent;
+        border-top-color: #7C3AED;
+        border-bottom-color: #7C3AED;
+        border-radius: 50%;
+        animation: spin .9s linear infinite;
+    }
+
+    .loader::after {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border: 6px solid transparent;
+        border-left-color: #A78BFA;
+        border-right-color: #A78BFA;
+        border-radius: 50%;
+        animation: spinReverse .7s linear infinite;
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @keyframes spinReverse {
+        to {
+            transform: rotate(-360deg);
+        }
+    }
+}
